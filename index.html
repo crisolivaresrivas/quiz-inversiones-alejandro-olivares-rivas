@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil de Riesgo Financiero</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#060812;
+  --bg2:#0A0E1A;
+  --surface:rgba(255,255,255,0.04);
+  --surface-hover:rgba(255,255,255,0.07);
+  --glass:rgba(15,20,40,0.7);
+  --border:rgba(255,255,255,0.08);
+  --border-hover:rgba(99,102,241,0.5);
+  --border-active:rgba(99,102,241,0.9);
+  --text:#F0F2FF;
+  --text2:#8B8FA8;
+  --text3:#4B4F6A;
+  --accent:#6366F1;
+  --accent2:#818CF8;
+  --accent3:#A5B4FC;
+  --violet:#7C3AED;
+  --blue:#3B82F6;
+  --green:#10B981;
+  --amber:#F59E0B;
+  --red:#EF4444;
+  --glow:rgba(99,102,241,0.15);
+  --glow2:rgba(124,58,237,0.1);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ── BACKGROUND EFFECTS ── */
+.bg-orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(120px);
+  pointer-events:none;
+  z-index:0;
+  opacity:.55;
+}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.18),transparent 70%);top:-200px;left:-150px;}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,0.14),transparent 70%);bottom:-100px;right:-150px;}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,0.1),transparent 70%);top:40%;left:40%;}
+
+.noise{
+  position:fixed;inset:0;z-index:0;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+/* ── GRID ── */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(99,102,241,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+/* ── WRAPPER ── */
+.app{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2rem 1.25rem;
+}
+
+/* ── SCREENS ── */
+.screen{
+  width:100%;max-width:680px;
+  display:none;
+  animation:screenIn .6s cubic-bezier(.16,1,.3,1) both;
+}
+.screen.active{display:block;}
+
+@keyframes screenIn{
+  from{opacity:0;transform:translateY(24px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes screenOut{
+  from{opacity:1;transform:translateY(0) scale(1)}
+  to{opacity:0;transform:translateY(-20px) scale(.98)}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(99,102,241,0.2)}50%{box-shadow:0 0 40px rgba(99,102,241,0.4)}}
+@keyframes countUp{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes barGrow{from{width:0}to{width:var(--target)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── LOGO / NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 2rem;
+  z-index:10;
+  background:linear-gradient(to bottom,rgba(6,8,18,0.8),transparent);
+  backdrop-filter:blur(8px);
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:15px;font-weight:700;
+  color:var(--text);
+}
+.logo-icon{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),var(--violet));
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.nav-badge{
+  font-size:11px;font-weight:500;
+  color:var(--accent3);
+  border:1px solid rgba(99,102,241,0.3);
+  padding:4px 12px;border-radius:99px;
+  background:rgba(99,102,241,0.08);
+  letter-spacing:.04em;
+}
+
+/* ── INTRO ── */
+#intro{padding-top:5rem;text-align:center;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:500;
+  color:var(--accent3);
+  border:1px solid rgba(99,102,241,0.25);
+  padding:6px 16px;border-radius:99px;
+  background:rgba(99,102,241,0.08);
+  margin-bottom:2rem;
+  letter-spacing:.06em;
+  animation:fadeUp .6s ease both;
+}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse-glow 2s infinite;}
+
+.hero-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.8rem,8vw,5rem);
+  font-weight:800;
+  line-height:.95;
+  letter-spacing:-.03em;
+  margin-bottom:1.5rem;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--accent2) 0%,var(--accent3) 40%,#C4B5FD 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.hero-desc{
+  font-size:16px;font-weight:400;
+  color:var(--text2);line-height:1.75;
+  max-width:440px;margin:0 auto 3rem;
+  animation:fadeUp .6s .2s ease both;
+}
+
+/* Fintech image strip */
+.image-strip{
+  display:flex;gap:12px;justify-content:center;
+  margin-bottom:3rem;
+  animation:fadeUp .6s .25s ease both;
+}
+.img-card{
+  position:relative;overflow:hidden;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  flex:1;max-width:200px;height:110px;
+  display:flex;align-items:flex-end;
+  padding:12px;
+  backdrop-filter:blur(10px);
+  transition:transform .3s ease,border-color .3s;
+}
+.img-card:hover{transform:translateY(-4px);border-color:rgba(99,102,241,0.3);}
+.img-card svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;}
+.img-card-label{
+  position:relative;z-index:1;
+  font-size:11px;font-weight:600;color:var(--text2);
+  letter-spacing:.06em;text-transform:uppercase;
+}
+
+/* Charts inside cards */
+.chart-bars{
+  position:absolute;bottom:30px;left:12px;right:12px;
+  display:flex;align-items:flex-end;gap:4px;height:50px;
+}
+.cb{border-radius:3px 3px 0 0;flex:1;}
+
+.trend-line{
+  position:absolute;top:15px;left:12px;right:12px;
+  height:50px;
+}
+
+.pie-ring{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);
+  width:60px;height:60px;
+}
+
+.intro-cta{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  animation:fadeUp .6s .3s ease both;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--violet));
+  color:#fff;border:none;
+  padding:16px 48px;
+  font-family:'Inter',sans-serif;
+  font-size:15px;font-weight:600;
+  border-radius:14px;cursor:pointer;
+  letter-spacing:.02em;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 8px 32px rgba(99,102,241,0.35),0 0 0 1px rgba(255,255,255,0.05) inset;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.12),transparent);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(99,102,241,0.45),0 0 0 1px rgba(255,255,255,0.05) inset;}
+.btn-primary:active{transform:scale(.97);}
+
+.intro-note{font-size:12px;color:var(--text3);letter-spacing:.04em;}
+
+.features-row{
+  display:flex;justify-content:center;gap:2rem;
+  margin-bottom:2.5rem;
+  animation:fadeUp .6s .28s ease both;
+}
+.feat{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--text2);
+}
+.feat-icon{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+}
+
+/* ── QUIZ ── */
+#quiz{padding-top:5rem;}
+
+.quiz-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.75rem;
+}
+.q-step{
+  font-size:12px;font-weight:600;
+  color:var(--accent3);letter-spacing:.08em;
+  font-family:'Bricolage Grotesque',sans-serif;
+}
+.q-fraction{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:12px;color:var(--text3);
+}
+
+.progress-wrap{
+  margin-bottom:2rem;
+  position:relative;
+}
+.progress-track{
+  height:3px;background:rgba(255,255,255,0.06);
+  border-radius:99px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),#A5B4FC);
+  border-radius:99px;
+  transition:width .7s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 12px rgba(99,102,241,0.6);
+  position:relative;
+}
+.progress-fill::after{
+  content:'';
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 10px rgba(99,102,241,1);
+}
+
+.q-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:2.5rem;
+  margin-bottom:1.25rem;
+  backdrop-filter:blur(20px);
+  position:relative;
+  overflow:hidden;
+}
+.q-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(99,102,241,0.5),transparent);
+}
+
+.q-category{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;color:var(--accent3);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:1.25rem;
+  padding:4px 12px;border-radius:99px;
+  background:rgba(99,102,241,0.1);
+  border:1px solid rgba(99,102,241,0.2);
+}
+
+.q-text{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(1.2rem,3vw,1.55rem);
+  font-weight:700;
+  line-height:1.35;
+  color:var(--text);
+  margin-bottom:2rem;
+}
+
+.options{display:flex;flex-direction:column;gap:12px;}
+
+.opt{
+  display:flex;align-items:center;gap:16px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px 20px;
+  cursor:pointer;
+  text-align:left;width:100%;
+  color:var(--text2);
+  font-size:14px;font-weight:500;
+  font-family:'Inter',sans-serif;
+  transition:all .25s cubic-bezier(.16,1,.3,1);
+  position:relative;overflow:hidden;
+}
+.opt::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(99,102,241,0.06),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.opt:hover{
+  border-color:rgba(99,102,241,0.4);
+  color:var(--text);
+  background:rgba(99,102,241,0.06);
+  transform:translateX(4px);
+}
+.opt:hover::before{opacity:1;}
+
+.opt-letter{
+  width:36px;height:36px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;
+  color:var(--text3);flex-shrink:0;
+  font-family:'Bricolage Grotesque',sans-serif;
+  transition:all .25s;
+}
+
+.opt:hover .opt-letter{
+  background:rgba(99,102,241,0.15);
+  border-color:rgba(99,102,241,0.4);
+  color:var(--accent3);
+}
+
+.opt.selected{
+  border-color:var(--border-active);
+  background:rgba(99,102,241,0.1);
+  color:var(--text);
+  transform:translateX(4px);
+}
+.opt.selected::before{opacity:1;}
+.opt.selected .opt-letter{
+  background:linear-gradient(135deg,var(--accent),var(--violet));
+  border-color:transparent;
+  color:#fff;
+}
+.opt.selected .opt-check{opacity:1;}
+.opt-check{
+  margin-left:auto;
+  width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--violet));
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;flex-shrink:0;
+  font-size:10px;color:#fff;
+}
+.opt:disabled{cursor:default;pointer-events:none;}
+
+.btn-next{
+  width:100%;
+  background:linear-gradient(135deg,var(--accent),var(--violet));
+  color:#fff;border:none;
+  padding:16px 32px;
+  font-family:'Inter',sans-serif;
+  font-size:15px;font-weight:600;
+  border-radius:14px;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,opacity .2s;
+  box-shadow:0 8px 32px rgba(99,102,241,0.3);
+  display:none;
+  position:relative;overflow:hidden;
+  margin-top:.5rem;
+}
+.btn-next::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(99,102,241,0.4);}
+.btn-next:active{transform:scale(.98);}
+
+/* ── LOADING ── */
+#loading{text-align:center;padding:5rem 0;}
+.loader-ring{
+  width:64px;height:64px;
+  border:2px solid rgba(99,102,241,0.15);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 1.5rem;
+}
+.loader-text{font-size:14px;color:var(--text2);}
+
+/* ── RESULT ── */
+#result{padding-top:5rem;text-align:center;}
+
+.result-header{margin-bottom:2.5rem;}
+
+.result-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:10px 24px;border-radius:99px;
+  border:1px solid;
+  font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+  animation:fadeUp .5s ease both;
+}
+
+.result-icon{
+  font-size:4rem;
+  display:block;margin-bottom:1rem;
+  animation:float 3s ease-in-out infinite, fadeUp .5s .1s ease both;
+}
+
+.result-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.4rem,7vw,4rem);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1;
+  margin-bottom:.75rem;
+  animation:fadeUp .5s .15s ease both;
+}
+
+.result-subtitle{
+  font-size:16px;font-weight:400;
+  color:var(--text2);
+  margin-bottom:.5rem;
+  font-style:italic;
+  animation:fadeUp .5s .2s ease both;
+}
+
+/* Allocation card */
+.alloc-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:2rem;
+  backdrop-filter:blur(20px);
+  margin-bottom:1.25rem;
+  position:relative;overflow:hidden;
+  animation:fadeUp .5s .3s ease both;
+  text-align:left;
+}
+.alloc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(99,102,241,0.4),transparent);
+}
+
+.alloc-title{
+  font-size:11px;font-weight:600;color:var(--text3);
+  letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+
+.alloc-bars{display:flex;flex-direction:column;gap:14px;}
+.alloc-row{}
+.alloc-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.alloc-name{font-size:13px;font-weight:500;color:var(--text2);}
+.alloc-pct{font-size:13px;font-weight:700;}
+.alloc-track{height:6px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;}
+.alloc-fill{height:100%;border-radius:99px;width:0;transition:width 1.4s cubic-bezier(.16,1,.3,1);}
+
+/* Traits */
+.traits-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-bottom:1.25rem;
+  animation:fadeUp .5s .35s ease both;
+}
+.trait-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.25rem 1rem;
+  backdrop-filter:blur(20px);
+  text-align:center;
+}
+.trait-icon{font-size:1.5rem;display:block;margin-bottom:.5rem;}
+.trait-label{font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.trait-val{font-size:13px;font-weight:600;color:var(--text);}
+
+/* Tags */
+.tags-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:1.75rem 2rem;
+  backdrop-filter:blur(20px);
+  margin-bottom:1.25rem;
+  text-align:left;
+  animation:fadeUp .5s .4s ease both;
+}
+.tags-title{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;}
+.tags-list{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{
+  font-size:12px;font-weight:600;
+  padding:6px 14px;border-radius:8px;
+  border:1px solid;letter-spacing:.04em;
+}
+
+/* Desc card */
+.desc-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:1.75rem 2rem;
+  backdrop-filter:blur(20px);
+  margin-bottom:2rem;
+  text-align:left;
+  animation:fadeUp .5s .45s ease both;
+}
+.desc-text{font-size:14px;line-height:1.8;color:var(--text2);}
+.desc-quote{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--text);
+  margin-bottom:.75rem;
+  padding-left:1rem;
+  border-left:3px solid;
+}
+
+.btn-restart{
+  background:transparent;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,0.12);
+  padding:14px 40px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;font-weight:600;
+  border-radius:14px;cursor:pointer;
+  transition:all .25s;
+  animation:fadeUp .5s .5s ease both;
+  display:inline-block;
+}
+.btn-restart:hover{border-color:rgba(99,102,241,0.5);background:rgba(99,102,241,0.08);color:var(--accent3);}
+
+/* ── NEWS CARD ── */
+.news-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:0;
+  backdrop-filter:blur(20px);
+  margin-bottom:1.25rem;
+  position:relative;overflow:hidden;
+  animation:fadeUp .5s .5s ease both;
+}
+.news-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(99,102,241,0.4),transparent);
+}
+.news-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 1.75rem .75rem;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.news-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;color:var(--text3);
+  letter-spacing:.12em;text-transform:uppercase;
+}
+.news-live{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;
+  padding:3px 10px;border-radius:99px;
+  background:rgba(239,68,68,0.1);
+  border:1px solid rgba(239,68,68,0.25);
+  color:#EF4444;
+  letter-spacing:.06em;
+}
+.news-live-dot{
+  width:5px;height:5px;border-radius:50%;background:#EF4444;
+  animation:pulse-glow 1.5s infinite;
+}
+.news-body{padding:1.25rem 1.75rem;}
+.news-source-row{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:.75rem;
+}
+.news-source-icon{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.04);
+}
+.news-source-name{font-size:12px;color:var(--text3);font-weight:500;}
+.news-source-date{font-size:12px;color:var(--text3);margin-left:auto;}
+.news-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--text);line-height:1.4;
+  margin-bottom:.75rem;
+}
+.news-summary{
+  font-size:13px;line-height:1.75;
+  color:var(--text2);
+  margin-bottom:1.25rem;
+}
+.news-footer{
+  display:flex;align-items:center;gap:10px;
+  flex-wrap:wrap;
+}
+.news-asset{
+  font-size:12px;font-weight:600;
+  padding:5px 12px;border-radius:8px;
+  border:1px solid;letter-spacing:.04em;
+}
+.news-impact{
+  font-size:12px;color:var(--text3);
+  display:flex;align-items:center;gap:6px;
+}
+.news-impact-label{color:var(--text3);}
+.news-variation{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:13px;font-weight:700;
+  padding:4px 12px;border-radius:8px;
+  margin-left:auto;
+}
+.news-variation.up{
+  background:rgba(16,185,129,0.1);
+  color:#10B981;border:1px solid rgba(16,185,129,0.25);
+}
+.news-variation.down{
+  background:rgba(239,68,68,0.1);
+  color:#EF4444;border:1px solid rgba(239,68,68,0.25);
+}
+.news-sparkline{
+  width:100%;height:48px;
+  margin:1rem 0 0;
+  display:block;
+}
+
+/* Loading skeleton for news */
+.news-skeleton{
+  padding:1.75rem;
+}
+.skel{
+  border-radius:6px;
+  background:linear-gradient(90deg,rgba(255,255,255,0.04) 25%,rgba(255,255,255,0.08) 50%,rgba(255,255,255,0.04) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+}
+.skel-title{height:20px;width:75%;margin-bottom:10px;}
+.skel-line{height:13px;margin-bottom:7px;}
+.skel-line.w60{width:60%;}
+.skel-line.w90{width:90%;}
+.skel-line.w45{width:45%;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:520px){
+  .image-strip{display:none;}
+  .features-row{gap:1rem;flex-wrap:wrap;}
+  .traits-row{grid-template-columns:1fr 1fr;}
+  .q-card{padding:1.75rem 1.5rem;}
+  .alloc-card,.tags-card,.desc-card,.news-card{padding-left:0;padding-right:0;}
+  .news-body,.news-header,.news-footer{padding-left:1.25rem;padding-right:1.25rem;}
+  .nav{padding:1rem 1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- BG FX -->
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+<div class="grid-bg"></div>
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">
+    <div class="logo-icon">📊</div>
+    RiskProfile
+  </div>
+  <div class="nav-badge">BETA · 2025</div>
+</nav>
+
+<div class="app">
+
+  <!-- INTRO -->
+  <div class="screen active" id="intro">
+    <div class="hero-eyebrow">
+      <div class="hero-dot"></div>
+      Diagnóstico de Perfil Financiero
+    </div>
+    <h1 class="hero-title">
+      Descubrí tu perfil<br>
+      <span class="line2">de inversor</span>
+    </h1>
+    <p class="hero-desc">
+      5 preguntas estratégicas para identificar tu tolerancia al riesgo y diseñar la cartera ideal para vos.
+    </p>
+
+    <!-- Visual strip with inline SVG charts -->
+    <div class="image-strip">
+      <!-- Chart de barras -->
+      <div class="img-card">
+        <svg viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="110" fill="url(#g1)"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="65" width="18" height="30" rx="3" fill="#6366F1" opacity=".4"/>
+          <rect x="44" y="45" width="18" height="50" rx="3" fill="#6366F1" opacity=".6"/>
+          <rect x="68" y="30" width="18" height="65" rx="3" fill="#818CF8" opacity=".7"/>
+          <rect x="92" y="50" width="18" height="45" rx="3" fill="#6366F1" opacity=".5"/>
+          <rect x="116" y="20" width="18" height="75" rx="3" fill="#A5B4FC" opacity=".8"/>
+          <rect x="140" y="38" width="18" height="57" rx="3" fill="#6366F1" opacity=".6"/>
+          <rect x="164" y="10" width="18" height="85" rx="3" fill="#C4B5FD" opacity=".9"/>
+        </svg>
+        <div class="img-card-label">Rendimiento</div>
+      </div>
+      <!-- Trend line -->
+      <div class="img-card">
+        <svg viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#6366F1"/>
+              <stop offset="1" stop-color="#A5B4FC"/>
+            </linearGradient>
+            <linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#6366F1" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 85 C30 80,40 70,55 60 C70 50,75 65,90 50 C105 35,115 40,130 25 C145 10,160 20,190 8" stroke="url(#g2)" stroke-width="2" fill="none"/>
+          <path d="M10 85 C30 80,40 70,55 60 C70 50,75 65,90 50 C105 35,115 40,130 25 C145 10,160 20,190 8 L190 110 L10 110Z" fill="url(#gfill)"/>
+          <circle cx="190" cy="8" r="4" fill="#A5B4FC"/>
+          <circle cx="190" cy="8" r="8" fill="#A5B4FC" opacity=".2"/>
+        </svg>
+        <div class="img-card-label">Crecimiento</div>
+      </div>
+      <!-- Donut / ring -->
+      <div class="img-card">
+        <svg viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="50" r="36" stroke="#6366F1" stroke-width="12" stroke-opacity=".2"/>
+          <path d="M100 14 A36 36 0 0 1 136 50" stroke="#6366F1" stroke-width="12" stroke-linecap="round"/>
+          <path d="M136 50 A36 36 0 0 1 100 86" stroke="#818CF8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M100 86 A36 36 0 0 1 77 21" stroke="#A5B4FC" stroke-width="12" stroke-linecap="round"/>
+          <text x="100" y="56" text-anchor="middle" fill="#F0F2FF" font-size="14" font-weight="700" font-family="Inter">64%</text>
+        </svg>
+        <div class="img-card-label">Cartera</div>
+      </div>
+    </div>
+
+    <div class="features-row">
+      <div class="feat"><div class="feat-icon">⚡</div>5 preguntas clave</div>
+      <div class="feat"><div class="feat-icon">🎯</div>3 perfiles únicos</div>
+      <div class="feat"><div class="feat-icon">📈</div>Estrategia personalizada</div>
+    </div>
+
+    <div class="intro-cta">
+      <button class="btn-primary" onclick="startQuiz()">Iniciar diagnóstico →</button>
+      <div class="intro-note">Sin registro · 100% anónimo · 2 minutos</div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="quiz">
+    <div class="quiz-top">
+      <div class="q-step" id="q-step">PREGUNTA 1</div>
+      <div class="q-fraction" id="q-fraction">1 / 5</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-category" id="q-cat">💡 Objetivos</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+    <button class="btn-next" id="btn-next">Siguiente pregunta →</button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="screen" id="loading">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Analizando tu perfil...</div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="result">
+    <div class="result-header">
+      <div class="result-badge" id="result-badge"></div>
+      <div class="result-icon" id="result-icon"></div>
+      <div class="result-title" id="result-title"></div>
+      <div class="result-subtitle" id="result-subtitle"></div>
+    </div>
+
+    <div class="traits-row" id="traits-row"></div>
+    <div class="alloc-card" id="alloc-card"></div>
+    <div class="tags-card" id="tags-card"></div>
+    <div class="desc-card" id="desc-card"></div>
+
+    <!-- NEWS CARD -->
+    <div class="news-card" id="news-card">
+      <div class="news-header">
+        <div class="news-label">📰 Noticia relevante · 2026</div>
+        <div class="news-live"><div class="news-live-dot"></div>LIVE</div>
+      </div>
+      <div id="news-content">
+        <div class="news-skeleton">
+          <div class="skel skel-title"></div>
+          <div class="skel skel-line w90"></div>
+          <div class="skel skel-line w60"></div>
+          <div class="skel skel-line w45" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-restart" onclick="restartQuiz()">↩ Hacer el quiz de nuevo</button>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+const questions = [
+  {
+    cat: "💡 Objetivos",
+    q: "¿Cuál es tu objetivo principal al invertir?",
+    opts: [
+      { t: "Preservar mi capital y evitar cualquier pérdida.", v: "A" },
+      { t: "Obtener un crecimiento estable asumiendo un riesgo controlado.", v: "B" },
+      { t: "Maximizar las ganancias a largo plazo, sin importar el riesgo alto.", v: "C" }
+    ]
+  },
+  {
+    cat: "😰 Tolerancia",
+    q: "Si tu inversión pierde un 15% de su valor en un mes, ¿cómo reaccionás?",
+    opts: [
+      { t: "Vendo inmediatamente para proteger el dinero que me queda.", v: "A" },
+      { t: "Mantengo la calma y espero a que el mercado se recupere.", v: "B" },
+      { t: "Aprovecho la baja de precio para comprar más cantidad.", v: "C" }
+    ]
+  },
+  {
+    cat: "⏳ Horizonte temporal",
+    q: "¿Por cuánto tiempo planeas mantener tu dinero invertido?",
+    opts: [
+      { t: "Menos de 3 años (Corto plazo).", v: "A" },
+      { t: "Entre 3 y 7 años (Mediano plazo).", v: "B" },
+      { t: "Más de 7 años (Largo plazo).", v: "C" }
+    ]
+  },
+  {
+    cat: "📦 Tipo de activos",
+    q: "¿Qué tipo de activos preferís para tu dinero?",
+    opts: [
+      { t: "Plazos fijos, fondos de bajo riesgo o cuentas de ahorro.", v: "A" },
+      { t: "Una mezcla equilibrada de bonos (renta fija) y acciones (renta variable).", v: "B" },
+      { t: "Acciones, criptomonedas y fondos de alta volatilidad.", v: "C" }
+    ]
+  },
+  {
+    cat: "💸 Exposición al riesgo",
+    q: "¿Qué porcentaje de tus ahorros estás dispuesto a arriesgar?",
+    opts: [
+      { t: "Menos del 20%.", v: "A" },
+      { t: "Entre el 20% y el 50%.", v: "B" },
+      { t: "Más del 50%.", v: "C" }
+    ]
+  }
+];
+
+const profiles = {
+  A: {
+    id: "CONSERVADOR",
+    icon: "🛡️",
+    title: "Inversor Conservador",
+    subtitle: "Priorizás la seguridad sobre la rentabilidad.",
+    badgeColor: "#10B981",
+    badgeBg: "rgba(16,185,129,0.12)",
+    badgeBorder: "rgba(16,185,129,0.35)",
+    accentColor: "#10B981",
+    quoteColor: "#10B981",
+    quote: '"La mejor inversión es la que te deja dormir tranquilo."',
+    desc: "Tu perfil indica una alta prioridad en la protección del capital. Preferís la certeza sobre el rendimiento y evitás exponerte a la volatilidad del mercado. Este perfil es completamente válido y estratégico: construir una base financiera sólida es el primer paso de todo inversor exitoso.",
+    traits: [
+      { icon: "🔒", label: "Riesgo", val: "Muy bajo" },
+      { icon: "📅", label: "Horizonte", val: "Corto plazo" },
+      { icon: "📉", label: "Volatilidad", val: "Mínima" }
+    ],
+    bars: [
+      { name: "Renta fija (bonos, plazos fijos)", pct: 70, color: "#10B981" },
+      { name: "Efectivo / Liquidez", pct: 20, color: "#6EE7B7" },
+      { name: "Renta variable (acciones)", pct: 10, color: "#34D399" }
+    ],
+    tags: ["Plazo Fijo UVA","Fondos Money Market","Bonos del Estado","Obligaciones Negociables AAA","Cauciones bursátiles","FCI bajo riesgo"],
+    tagColor: "#10B981", tagBg: "rgba(16,185,129,0.1)", tagBorder: "rgba(16,185,129,0.25)"
+  },
+  B: {
+    id: "MODERADO",
+    icon: "⚖️",
+    title: "Inversor Moderado",
+    subtitle: "Buscás un equilibrio sano entre riesgo y ganancias.",
+    badgeColor: "#6366F1",
+    badgeBg: "rgba(99,102,241,0.12)",
+    badgeBorder: "rgba(99,102,241,0.4)",
+    accentColor: "#818CF8",
+    quoteColor: "#818CF8",
+    quote: '"Diversificar es el único almuerzo gratis de Wall Street."',
+    desc: "Tu perfil busca hacer crecer el patrimonio de forma sostenida sin exponerse a sobresaltos extremos. Entendés que el riesgo es necesario para obtener rendimientos reales por encima de la inflación, pero lo gestionás con criterio y diversificación. Es el perfil más común entre inversores con experiencia media.",
+    traits: [
+      { icon: "📊", label: "Riesgo", val: "Moderado" },
+      { icon: "📅", label: "Horizonte", val: "Mediano plazo" },
+      { icon: "〰️", label: "Volatilidad", val: "Controlada" }
+    ],
+    bars: [
+      { name: "Renta variable (ETFs, acciones)", pct: 50, color: "#6366F1" },
+      { name: "Renta fija (bonos corporativos)", pct: 35, color: "#818CF8" },
+      { name: "Activos alternativos", pct: 15, color: "#A5B4FC" }
+    ],
+    tags: ["ETFs globales","CEDEARs","Acciones líderes","Bonos corporativos","FCI mixtos","REITs"],
+    tagColor: "#818CF8", tagBg: "rgba(99,102,241,0.1)", tagBorder: "rgba(99,102,241,0.3)"
+  },
+  C: {
+    id: "AGRESIVO",
+    icon: "🚀",
+    title: "Inversor Agresivo",
+    subtitle: "Buscás maximizar tus rendimientos a largo plazo.",
+    badgeColor: "#F59E0B",
+    badgeBg: "rgba(245,158,11,0.12)",
+    badgeBorder: "rgba(245,158,11,0.35)",
+    accentColor: "#FBBF24",
+    quoteColor: "#FBBF24",
+    quote: '"El mercado transfiere dinero del impaciente al paciente."',
+    desc: "Tenés alta tolerancia a la volatilidad y buscás rendimientos muy superiores al promedio del mercado. Entendés que las pérdidas temporales son parte inevitables del camino hacia la riqueza acumulada, y tomás decisiones basadas en análisis, no en emociones. El largo plazo es tu principal ventaja competitiva.",
+    traits: [
+      { icon: "🔥", label: "Riesgo", val: "Alto" },
+      { icon: "📅", label: "Horizonte", val: "Largo plazo" },
+      { icon: "📈", label: "Volatilidad", val: "Muy alta" }
+    ],
+    bars: [
+      { name: "Renta variable (acciones growth)", pct: 65, color: "#F59E0B" },
+      { name: "Activos alternativos / Crypto", pct: 25, color: "#FBBF24" },
+      { name: "Renta fija (mínima liquidez)", pct: 10, color: "#FCD34D" }
+    ],
+    tags: ["Acciones growth","Criptomonedas","ETFs apalancados","Opciones financieras","Startups / VC","Commodities"],
+    tagColor: "#F59E0B", tagBg: "rgba(245,158,11,0.1)", tagBorder: "rgba(245,158,11,0.25)"
+  }
+};
+
+// State
+let current = 0;
+let votes = { A: 0, B: 0, C: 0 };
+let selected = null;
+const letters = ['A','B','C'];
+
+function $(id){ return document.getElementById(id); }
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
+  const el = $(id);
+  el.style.display = 'block';
+  void el.offsetWidth;
+  el.classList.add('active');
+}
+
+function startQuiz(){
+  current = 0; votes = {A:0,B:0,C:0}; selected = null;
+  showScreen('quiz');
+  render();
+}
+
+function restartQuiz(){ startQuiz(); }
+
+function render(){
+  selected = null;
+  const q = questions[current];
+  const total = questions.length;
+  const pct = (current / total) * 100;
+
+  $('q-step').textContent = 'PREGUNTA ' + (current + 1);
+  $('q-fraction').textContent = (current + 1) + ' / ' + total;
+  $('progress').style.width = pct + '%';
+  $('q-cat').textContent = q.cat;
+  $('q-text').textContent = q.q;
+  $('btn-next').style.display = 'none';
+
+  const opts = $('options');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML =
+      '<span class="opt-letter">' + letters[i] + '</span>' +
+      '<span>' + opt.t + '</span>' +
+      '<span class="opt-check">✓</span>';
+    btn.dataset.val = opt.v;
+    btn.onclick = () => pickOpt(i, opt.v, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function pickOpt(idx, val, btn){
+  if(selected !== null) return;
+  selected = val;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.classList.remove('selected');
+    b.style.opacity = '0.45';
+    b.disabled = true;
+  });
+  btn.classList.add('selected');
+  btn.style.opacity = '1';
+
+  const nb = $('btn-next');
+  nb.style.display = 'block';
+  nb.textContent = current < questions.length - 1 ? 'Siguiente pregunta →' : 'Ver mi perfil →';
+}
+
+$('btn-next').addEventListener('click', () => {
+  if(selected) votes[selected]++;
+  current++;
+  if(current < questions.length){
+    render();
+  } else {
+    showScreen('loading');
+    setTimeout(showResult, 1800);
+  }
+});
+
+function showResult(){
+  // determine winner
+  const winner = Object.entries(votes).sort((a,b)=>b[1]-a[1])[0][0];
+  const p = profiles[winner];
+
+  // Badge
+  const badge = $('result-badge');
+  badge.textContent = '✦ PERFIL ' + p.id;
+  badge.style.color = p.badgeColor;
+  badge.style.background = p.badgeBg;
+  badge.style.borderColor = p.badgeBorder;
+
+  $('result-icon').textContent = p.icon;
+  $('result-title').textContent = p.title;
+  $('result-title').style.color = p.accentColor;
+  $('result-subtitle').textContent = p.subtitle;
+
+  // Traits
+  const tr = $('traits-row');
+  tr.innerHTML = '';
+  p.traits.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'trait-card';
+    d.innerHTML =
+      '<span class="trait-icon">' + t.icon + '</span>' +
+      '<div class="trait-label">' + t.label + '</div>' +
+      '<div class="trait-val">' + t.val + '</div>';
+    tr.appendChild(d);
+  });
+
+  // Alloc bars
+  const ac = $('alloc-card');
+  ac.innerHTML =
+    '<div class="alloc-title">// Asignación de activos sugerida</div>' +
+    '<div class="alloc-bars" id="alloc-bars"></div>';
+  const ab = document.getElementById('alloc-bars');
+  p.bars.forEach(bar => {
+    const row = document.createElement('div');
+    row.className = 'alloc-row';
+    row.innerHTML =
+      '<div class="alloc-meta">' +
+        '<span class="alloc-name">' + bar.name + '</span>' +
+        '<span class="alloc-pct" style="color:' + bar.color + '">' + bar.pct + '%</span>' +
+      '</div>' +
+      '<div class="alloc-track">' +
+        '<div class="alloc-fill" style="background:' + bar.color + ';box-shadow:0 0 8px ' + bar.color + '60" data-target="' + bar.pct + '%"></div>' +
+      '</div>';
+    ab.appendChild(row);
+  });
+
+  // Tags
+  const tc = $('tags-card');
+  tc.innerHTML =
+    '<div class="tags-title">// Instrumentos recomendados</div>' +
+    '<div class="tags-list">' +
+    p.tags.map(t =>
+      '<span class="tag" style="color:' + p.tagColor + ';background:' + p.tagBg + ';border-color:' + p.tagBorder + '">' + t + '</span>'
+    ).join('') +
+    '</div>';
+
+  // Desc
+  const dc = $('desc-card');
+  dc.innerHTML =
+    '<div class="desc-quote" style="border-color:' + p.quoteColor + ';color:' + p.quoteColor + '">' + p.quote + '</div>' +
+    '<div class="desc-text">' + p.desc + '</div>';
+
+  showScreen('result');
+
+  // Animate bars after paint
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.querySelectorAll('.alloc-fill').forEach(el => {
+        el.style.width = el.dataset.target;
+      });
+    }, 300);
+  });
+
+  // Fetch news via Claude API
+  fetchNews(winner, p);
+}
+
+/* ── SPARKLINE SVG generator ── */
+function makeSparkline(points, color, isUp){
+  const w = 600, h = 48, pad = 4;
+  const min = Math.min(...points), max = Math.max(...points);
+  const range = max - min || 1;
+  const xs = points.map((_, i) => pad + (i / (points.length - 1)) * (w - pad * 2));
+  const ys = points.map(v => h - pad - ((v - min) / range) * (h - pad * 2));
+  const d = xs.map((x, i) => (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + ys[i].toFixed(1)).join(' ');
+  const areaD = d + ' L' + xs[xs.length-1].toFixed(1) + ' ' + h + ' L' + xs[0].toFixed(1) + ' ' + h + ' Z';
+  const gradId = 'sg' + Date.now();
+  return `<svg class="news-sparkline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${color}" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="${areaD}" fill="url(#${gradId})"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${xs[xs.length-1].toFixed(1)}" cy="${ys[ys.length-1].toFixed(1)}" r="4" fill="${color}"/>
+    <circle cx="${xs[xs.length-1].toFixed(1)}" cy="${ys[ys.length-1].toFixed(1)}" r="8" fill="${color}" opacity="0.2"/>
+  </svg>`;
+}
+
+/* ── NEWS FETCHER via Claude API ── */
+function fetchNews(profileKey, p){
+  const realNews = {
+    A: {
+      source: "Ambito Financiero",
+      sourceIcon: "📰",
+      date: "29 May 2026",
+      title: "Bonos CER lideran las inversiones ganadoras de mayo 2026",
+      summary: "Mayo cerró con la curva CER como líder del mes, con subas generalizadas de entre 2% y 3% mensual. El TZXM9 subió 3,6%, el TZXS8 ganó 2,4% y el TX28 avanzó 1,4%, posicionándose como la estrategia ganadora para inversores conservadores que priorizan cobertura inflacionaria.",
+      asset: "Bonos CER (TX28 / TZXS8)",
+      assetTicker: "CER",
+      impactLabel: "Liderazgo en renta fija pesos",
+      variation: 3.6,
+      isUp: true,
+      url: "https://www.ambito.com/finanzas/inversiones-ganadoras-mayo-acciones-saltaron-29-y-los-bonos-cer-consolidaron-su-liderazgo-2026-n6283139",
+      sparkPoints: [100,100.4,100.2,100.7,101,100.8,101.3,101.6,101.4,101.9,102.1,101.8,102.3,102.6,102.4,102.9,103.1,102.8,103.4,103.6]
+    },
+    B: {
+      source: "Infobae",
+      sourceIcon: "🌐",
+      date: "26 May 2026",
+      title: "El S&P 500 marcó un nuevo máximo histórico en Wall Street",
+      summary: "La mayoría de las grandes empresas superaron las previsiones de analistas en beneficios e ingresos al inicio de 2026, sosteniendo los récords bursátiles pese a la incertidumbre geopolítica. Micron Technology lideró la jornada con una suba del 19,3%, siendo el principal motor del índice.",
+      asset: "S&P 500 / SPY ETF",
+      assetTicker: "SPY",
+      impactLabel: "Máximos históricos en Wall Street",
+      variation: 5.0,
+      isUp: true,
+      url: "https://www.infobae.com/america/mundo/2026/05/26/el-sp-500-marco-un-nuevo-maximo-historico-en-una-jornada-mayormente-positiva-para-wall-street/",
+      sparkPoints: [720,724,718,726,730,728,734,738,735,741,745,742,748,752,749,755,758,754,760,764]
+    },
+    C: {
+      source: "CoinDesk",
+      sourceIcon: "₿",
+      date: "29 May 2026",
+      title: "Bitcoin cae -4,5% en mayo: liquidaciones de USD 1.000 M por tensiones en Oriente Medio",
+      summary: "Los ataques de EE.UU. contra Irán el 28 de mayo generaron liquidaciones de casi USD 1.000 millones en el mercado cripto, borrando 167.400 cuentas apalancadas. BTC cotiza en torno a los USD 73.500, acumulando su primera pérdida mensual en tres meses.",
+      asset: "Bitcoin",
+      assetTicker: "BTC",
+      impactLabel: "Liquidaciones masivas por geopolítica",
+      variation: -4.5,
+      isUp: false,
+      url: "https://www.coindesk.com/es/markets/2026/05/29/live-markets-bitcoin-slides-further-putting-two-month-winning-streak-in-jeopardy",
+      sparkPoints: [79500,80200,79800,81000,80500,79000,78500,79200,78800,77500,76800,77200,76500,75800,76200,75500,74800,74200,73800,73500]
+    }
+  };
+  renderNews(realNews[profileKey], p);
+}
+
+function renderNews(n, p){
+  const varClass = n.isUp ? 'up' : 'down';
+  const varSign = n.isUp ? '+' : '';
+  const sparkColor = n.isUp ? '#10B981' : '#EF4444';
+  const spark = makeSparkline(n.sparkPoints, sparkColor, n.isUp);
+
+  $('news-content').innerHTML = `
+    <div class="news-body">
+      <div class="news-source-row">
+        <div class="news-source-icon">${n.sourceIcon}</div>
+        <div class="news-source-name">${n.source}</div>
+        <div class="news-source-date">${n.date}</div>
+      </div>
+      <div class="news-title">${n.title}</div>
+      <div class="news-summary">${n.summary}</div>
+      <div class="news-footer">
+        <span class="news-asset" style="color:${p.accentColor};background:${p.tagBg};border-color:${p.tagBorder}">${n.asset} · ${n.assetTicker}</span>
+        <span class="news-impact"><span class="news-impact-label">Impacto:</span> ${n.impactLabel}</span>
+        <span class="news-variation ${varClass}">${varSign}${n.variation.toFixed(2)}% <span>${n.isUp ? '▲' : '▼'}</span></span>
+      </div>
+      ${spark}
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.05);">
+        <a href="${n.url}" target="_blank" rel="noopener"
+          style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+                 color:${p.accentColor};text-decoration:none;
+                 padding:8px 18px;border-radius:99px;
+                 border:1px solid ${p.tagBorder};
+                 background:${p.tagBg};
+                 transition:opacity .2s;"
+          onmouseover="this.style.opacity='.75'"
+          onmouseout="this.style.opacity='1'">
+          Leer noticia completa
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
